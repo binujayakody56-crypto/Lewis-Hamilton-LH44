@@ -1,66 +1,47 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Image from 'next/image';
+import Link from 'next/link';
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="page-wrapper">
+      <section className="hero">
+        <div className="hero-bg">
+          <Image
+            src="/images/hamilton_car.png"
+            alt="Lewis Hamilton F1 Car"
+            fill
+            style={{ objectFit: 'cover', objectPosition: 'center' }}
+            priority
+          />
+          <div className="hero-overlay"></div>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="hero-content container animate-fade-in">
+          <h1 className="title-glow">STILL I RISE</h1>
+          <p className="hero-subtitle">Welcome to the premier fan portal for Lewis Hamilton.</p>
+          <div className="hero-actions">
+            <Link href="/gallery" className="btn-primary">Explore Gallery</Link>
+            <Link href="/about" className="btn-outline">About LH44</Link>
+          </div>
         </div>
-      </main>
+      </section>
+
+      <section className="highlights container">
+        <h2 className="section-title title-glow">The Journey</h2>
+        <div className="grid-3">
+          <div className="card glass-panel">
+            <h3>7 World Championships</h3>
+            <p className="text-muted">A legacy of unrivaled dominance on the track.</p>
+          </div>
+          <div className="card glass-panel">
+            <h3>100+ Wins</h3>
+            <p className="text-muted">History etched in every corner, every lap.</p>
+          </div>
+          <div className="card glass-panel">
+            <h3>Activism & Impact</h3>
+            <p className="text-muted">Inspiring change beyond the circuit.</p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
